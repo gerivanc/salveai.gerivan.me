@@ -1,0 +1,59 @@
+# Testes e verificações a cada push/PR: lógica do núcleo, sintaxe dos scripts,
+# CSP sem 'unsafe-inline', arquivos do cache offline e JSON do manifest.
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Testes do núcleo (datas, fusos, RRULE, .ics, API)
+        run: node tests/core.test.js
+
+      - name: Sintaxe dos scripts
+        run: for f in docs/*.js; do node --check "$f"; done
+
+      - name: Manifest é JSON válido
+        run: node -e "JSON.parse(require('fs').readFileSync('docs/site.webmanifest','utf8'))"
+
+      - name: Todos os arquivos do cache offline existem
+        run: |
+          node -e "
+            const fs = require('fs');
+            const src = fs.readFileSync('docs/sw.js', 'utf8');
+            const list = src.match(/const ASSETS = \[([\s\S]*?)\]/)[1].match(/'([^']+)'/g).map(s => s.slice(1, -1));
+            const missing = list.filter(p => p !== './' && !fs.existsSync('docs/' + p.replace(/^\.\//, '')));
+            if (missing.length) { console.error('Faltando:', missing); process.exit(1); }
+            console.log(list.length, 'arquivos conferidos');
+          "
+
+      - name: CSP sem 'unsafe-inline'/'unsafe-eval' e sem script/estilo inline
+        run: |
+          for f in docs/index.html docs/404.html; do
+            grep -q "Content-Security-Policy" "$f" || { echo "$f sem CSP"; exit 1; }
+            if grep -Eq "unsafe-inline|unsafe-eval" "$f"; then echo "$f usa unsafe-*"; exit 1; fi
+            if grep -Eq "<script>|<style>| style=\"| on[a-z]+=\"" "$f"; then echo "$f tem código inline"; exit 1; fi
+          done
+          echo "CSP ok"
+
+      - name: Nenhum segredo no config.js
+        run: |
+          if grep -Eqi "client_secret|GOCSPX-|AIza[0-9A-Za-z_-]{20,}" docs/config.js; then
+            echo "Possível segredo em docs/config.js"; exit 1
+          fi
+          echo "config.js ok"
