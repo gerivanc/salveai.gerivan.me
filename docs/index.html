@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- CSP via <meta>: o GitHub Pages não permite cabeçalhos HTTP próprios.
+       Nada de código inline nem eval. Terceiros liberados só para o login do Google (GIS) e a Calendar API. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFCF3A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1747" media="(prefers-color-scheme: dark)">
+  <title>Salve aí na sua Agenda · crie eventos no Google Agenda em segundos</title>
+  <meta name="description" content="Anote o compromisso, veja como ele fica na folhinha e mande direto para o Google Agenda, com notificações no app e por e-mail. Grátis, sem cadastro e sem servidor.">
+  <link rel="canonical" href="https://salveai.gerivan.me/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="gerivan.me">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Salve aí na sua Agenda">
+  <meta property="og:description" content="Do “marca aí” ao Google Agenda em segundos. Grátis, sem cadastro, sem servidor.">
+  <meta property="og:url" content="https://salveai.gerivan.me/">
+  <meta property="og:image" content="https://salveai.gerivan.me/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Folhinha de calendário com o título Salve aí na sua Agenda">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Salve aí na sua Agenda">
+  <meta name="twitter:image" content="https://salveai.gerivan.me/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Salve aí">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Aplica o tema antes da primeira pintura (arquivo externo: a CSP não aceita script inline). -->
+  <script src="theme.js"></script>
+  <script src="config.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#title">Pular para o formulário</a>
+
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Salve aí na sua Agenda, página inicial">
+      <img class="brand-mark" src="favicon.svg" alt="" width="48" height="48">
+      <span class="brand-name">Salve aí<span class="brand-tail">na sua Agenda</span></span>
+    </a>
+    <div class="masthead-tools">
+      <button type="button" id="btnTheme" class="tool" aria-pressed="false">
+        <span class="tool-icon" aria-hidden="true">☾</span><span class="tool-text">Noite</span>
+      </button>
+      <a class="tool" href="https://github.com/gerivanc/salveai.gerivan.me" rel="noopener noreferrer" target="_blank">
+        <svg class="tool-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="tool-text">Código</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ===== A folhinha: pré-visualização ao vivo do evento ===== -->
+    <aside class="wall" aria-labelledby="previewTitle">
+      <h2 id="previewTitle" class="sr">Pré-visualização do evento</h2>
+
+      <div class="calendar" id="calendar" aria-hidden="true">
+        <div class="calendar-hanger is-live">
+          <span class="hole"></span>
+          <span class="ad">Salve aí</span>
+          <span class="today" id="tToday">hoje</span>
+          <span class="clock" id="tClock">00:00:00</span>
+          <span class="countdown" id="tCountdown" hidden></span>
+        </div>
+        <div class="calendar-block">
+          <article class="sheet" id="sheet">
+            <header class="sheet-head">
+              <span id="fMonth">dezembro</span>
+              <span id="fYear">2026</span>
+            </header>
+            <div class="sheet-day">
+              <span class="sheet-num" id="fDay">1</span>
+              <span class="sheet-weekday" id="fWeekday">terça-feira</span>
+              <span class="sheet-rel" id="fRel" hidden></span>
+            </div>
+            <div class="sheet-note">
+              <p class="sheet-time" id="fTime">14:00 às 15:00</p>
+              <p class="sheet-title" id="fTitle">Seu compromisso aqui</p>
+              <p class="sheet-place" id="fPlace" hidden></p>
+              <ul class="sheet-tags" id="fTags"></ul>
+            </div>
+            <footer class="sheet-foot">
+              <span id="fMoon"></span>
+              <span id="fCount"></span>
+            </footer>
+          </article>
+          <div class="stamp" id="stamp"><span id="stampText">Salvo aí!</span></div>
+        </div>
+      </div>
+
+      <section class="readout" aria-live="polite">
+        <p id="summary" class="summary"></p>
+        <p id="urlInfo" class="urlinfo"></p>
+      </section>
+    </aside>
+
+    <!-- ===== O formulário: a folha de anotação ===== -->
+    <form id="form" class="pad" novalidate autocomplete="off" aria-describedby="urlInfo">
+      <div id="errors" class="errors" role="alert" tabindex="-1" hidden></div>
+
+      <section class="block" aria-labelledby="hWhat">
+        <h2 id="hWhat" class="block-title">O que vai ser?</h2>
+        <label class="field">
+          <span class="field-label">Título <abbr title="obrigatório">*</abbr></span>
+          <input id="title" class="input-big" type="text" maxlength="200" required
+                 placeholder="Ex.: Reunião com a coordenação" autofocus>
+        </label>
+      </section>
+
+      <section class="block" aria-labelledby="hWhen">
+        <h2 id="hWhen" class="block-title">Quando?</h2>
+
+        <label class="switch">
+          <input id="allDay" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>Dia inteiro</span>
+        </label>
+
+        <fieldset class="grid2">
+          <legend class="sr">Início</legend>
+          <label class="field"><span class="field-label">Começa em <abbr title="obrigatório">*</abbr></span><input id="startDate" type="date" required></label>
+          <label class="field timed"><span class="field-label">às <abbr title="obrigatório">*</abbr></span><input id="startTime" type="time" step="300"></label>
+        </fieldset>
+
+        <div class="chips timed" role="group" aria-label="Duração rápida">
+          <span class="chips-label">Dura</span>
+          <button type="button" class="chip" data-dur="15">15 min</button>
+          <button type="button" class="chip" data-dur="30">30 min</button>
+          <button type="button" class="chip" data-dur="60">1 h</button>
+          <button type="button" class="chip" data-dur="90">1h30</button>
+          <button type="button" class="chip" data-dur="120">2 h</button>
+          <button type="button" class="chip" data-dur="240">4 h</button>
+        </div>
+
+        <fieldset class="grid2">
+          <legend class="sr">Término</legend>
+          <label class="field"><span class="field-label">Termina em</span><input id="endDate" type="date"></label>
+          <label class="field timed"><span class="field-label">às <abbr title="obrigatório">*</abbr></span><input id="endTime" type="time" step="300"></label>
+        </fieldset>
+
+        <label class="field" for="tzInput">
+          <span class="field-label">Fuso horário</span>
+          <input id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false"
+                 placeholder="Ex.: America/Cuiaba" aria-describedby="tzHelp">
+          <datalist id="tzList"></datalist>
+          <select id="tz" hidden aria-label="Fuso horário"></select>
+          <span id="tzHelp" class="hint">Já vem com o fuso deste aparelho. Digite para procurar outro.</span>
+        </label>
+      </section>
+
+      <section class="block" aria-labelledby="hWhere">
+        <h2 id="hWhere" class="block-title">Onde? E mais detalhes</h2>
+        <label class="field">
+          <span class="field-label">Local</span>
+          <input id="location" type="text" maxlength="300" placeholder="Endereço ou link da videochamada">
+        </label>
+        <label class="field">
+          <span class="field-label">Descrição</span>
+          <textarea id="details" rows="3" maxlength="1500" placeholder="Pauta, observações, links…"></textarea>
+        </label>
+      </section>
+
+      <section class="block notif" aria-labelledby="notifTitle" aria-describedby="notifHint">
+        <h2 id="notifTitle" class="block-title">Me avisa quando?</h2>
+        <label class="switch">
+          <input id="useDefault" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>Usar as notificações padrão da minha agenda</span>
+        </label>
+        <div id="notifList" class="notif-list"></div>
+        <div class="chips">
+          <button type="button" id="btnAddNotif" class="chip chip-add">+ Notificação</button>
+          <button type="button" class="chip" data-preset="popup:10,email:1440">App 10 min e e-mail 1 dia</button>
+          <button type="button" class="chip" data-preset="popup:30">App 30 min</button>
+          <button type="button" class="chip" data-preset="popup:60,email:60">App e e-mail 1 h</button>
+        </div>
+        <p id="notifHint" class="hint"></p>
+      </section>
+
+      <details class="fold">
+        <summary>Repetir</summary>
+        <div class="fold-body">
+          <div class="grid2">
+            <label class="field">
+              <span class="field-label">Repete</span>
+              <select id="freq">
+                <option value="">Não repete</option>
+                <option value="DAILY">Todo dia</option>
+                <option value="WEEKLY">Toda semana</option>
+                <option value="MONTHLY">Todo mês</option>
+                <option value="YEARLY">Todo ano</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">A cada</span>
+              <input id="interval" type="number" min="1" max="99" value="1">
+            </label>
+          </div>
+          <div id="weekdays" class="chips" role="group" aria-label="Dias da semana" hidden>
+            <label class="chip"><input type="checkbox" value="SU">Dom</label>
+            <label class="chip"><input type="checkbox" value="MO">Seg</label>
+            <label class="chip"><input type="checkbox" value="TU">Ter</label>
+            <label class="chip"><input type="checkbox" value="WE">Qua</label>
+            <label class="chip"><input type="checkbox" value="TH">Qui</label>
+            <label class="chip"><input type="checkbox" value="FR">Sex</label>
+            <label class="chip"><input type="checkbox" value="SA">Sáb</label>
+          </div>
+          <div class="grid2">
+            <label class="field">
+              <span class="field-label">Para de repetir</span>
+              <select id="recEnd">
+                <option value="never">Nunca</option>
+                <option value="count">Depois de algumas vezes</option>
+                <option value="until">Em uma data</option>
+              </select>
+            </label>
+            <label class="field" id="countWrap" hidden><span class="field-label">Quantas vezes</span><input id="count" type="number" min="1" max="730" value="10"></label>
+            <label class="field" id="untilWrap" hidden><span class="field-label">Até</span><input id="until" type="date"></label>
+          </div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>Convidados e conta Google</summary>
+        <div class="fold-body">
+          <label class="field">
+            <span class="field-label">Convidados</span>
+            <input id="guests" type="text" inputmode="email" placeholder="ana@exemplo.com, joao@exemplo.com">
+            <span class="hint">Separe por vírgula. Em “Salvar com notificações”, cada um recebe o convite por e-mail.</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Conta Google</span>
+            <input id="authuser" type="text" inputmode="email" placeholder="seu-email@gmail.com ou 0, 1, 2…">
+            <span class="hint">Só se você usa mais de uma conta no navegador.</span>
+          </label>
+          <label class="switch">
+            <input id="remember" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Lembrar fuso, conta e notificações neste navegador</span>
+          </label>
+        </div>
+      </details>
+
+      <div id="status" class="status" role="status" hidden></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnApi" hidden>Salvar com notificações</button>
+        <button type="submit" class="btn btn-primary" id="btnOpen">Abrir no Google Agenda</button>
+        <div class="actions-row">
+          <button type="button" class="btn" id="btnIcs">Baixar .ics</button>
+          <button type="button" class="btn" id="btnCopy">Copiar link</button>
+          <button type="reset" class="btn btn-quiet" id="btnReset">Limpar</button>
+          <button type="button" class="btn btn-quiet" id="btnLogout" hidden>Desconectar Google</button>
+        </div>
+      </div>
+      <p class="hint kbd-hint">Atalho: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> abre no Google Agenda.</p>
+    </form>
+  </main>
+
+  <footer class="colophon">
+    <p>Sem cadastro e sem servidor próprio. O que você digita só sai deste navegador quando você clica, e vai direto para o Google.
+      Se você conectar a conta, o acesso fica só na memória desta aba e pode ser revogado em “Desconectar Google”.</p>
+    <p>Feito por <a href="https://gerivan.me" rel="noopener noreferrer">Gerivan Costa dos Santos</a>.
+      Código aberto sob licença MIT no <a href="https://github.com/gerivanc/salveai.gerivan.me" rel="noopener noreferrer">GitHub</a>.</p>
+  </footer>
+</body>
+</html>
