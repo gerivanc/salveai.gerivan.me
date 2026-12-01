@@ -1,0 +1,49 @@
+# Verificação manual do site publicado (aba Actions → "Verificar site no ar" → Run workflow).
+name: Verificar site no ar
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Endereço do site"
+        default: "https://salveai.gerivan.me"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Páginas e arquivos respondem com HTTPS
+        env:
+          SITE: ${{ inputs.url }}
+        run: |
+          set -e
+          for p in / /style.css /app.js /core.js /ui.js /sw.js /site.webmanifest /favicon.svg /.well-known/security.txt /robots.txt; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE$p")
+            echo "$code  $p"
+            [ "$code" = "200" ] || exit 1
+          done
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE/nao-existe-$(date +%s)")
+          echo "$code  /nao-existe (esperado 404)"
+          [ "$code" = "404" ] || exit 1
+
+      - name: HTTP redireciona para HTTPS
+        env:
+          SITE: ${{ inputs.url }}
+        run: |
+          host=${SITE#https://}
+          loc=$(curl -s -o /dev/null -w "%{redirect_url}" "http://$host/")
+          echo "http -> $loc"
+          case "$loc" in https://*) ;; *) exit 1 ;; esac
+
+      - name: Certificado TLS e validade
+        env:
+          SITE: ${{ inputs.url }}
+        run: |
+          host=${SITE#https://}
+          echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null \
+            | openssl x509 -noout -subject -issuer -enddate
