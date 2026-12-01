@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Arte da prévia social (og-image.png, 1200x630).
+     Para regerar: abra este arquivo no Chrome com a janela em 1200x630 e tire um print,
+     ou rode: npx playwright screenshot --viewport-size=1200,630 src/og.html docs/og-image.png -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../docs/style.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 1fr 380px; align-items: center; gap: 64px; padding: 0 90px; }
+  h1 { margin: 0; font: 900 132px/.82 var(--display); color: var(--ink); }
+  p { margin: 22px 0 0; font: 700 34px/1.25 var(--body); color: var(--text); max-width: 600px; }
+  .url { margin-top: 30px; font: 700 26px/1 var(--body); color: var(--red); }
+  .sheet { display: block; }
+  .sheet-num { font-size: 150px; }
+  .sheet-note { min-height: 0; }
+</style>
+</head>
+<body>
+  <div>
+    <h1>Salve aí na sua Agenda</h1>
+    <p>Do “marca aí” ao Google Agenda em segundos. Grátis, sem cadastro.</p>
+    <div class="url">salveai.gerivan.me</div>
+  </div>
+  <div class="calendar">
+    <div class="calendar-hanger"><span class="hole"></span><span class="ad">Salve aí</span></div>
+    <div class="calendar-block">
+      <article class="sheet">
+        <header class="sheet-head"><span>dezembro</span><span>2026</span></header>
+        <div class="sheet-day"><span class="sheet-num">15</span><span class="sheet-weekday">terça-feira</span></div>
+        <div class="sheet-note">
+          <p class="sheet-time">14:00 às 15:30</p>
+          <p class="sheet-title">Reunião com a coordenação</p>
+          <ul class="sheet-tags"><li>🔔 10 min</li><li>✉ 1 dia</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
