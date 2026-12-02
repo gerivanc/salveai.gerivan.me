@@ -4,6 +4,23 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Cuiaba"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "gerivanc"
+    labels:
+      - "dependencies"
+      - "security"
     commit-message:
       prefix: "ci"
+      include: "scope"
+    groups:
+      actions-minor:
+        patterns:
+          - "actions/*"
+        update-types:
+          - "minor"
+          - "patch"
