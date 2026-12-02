@@ -15,12 +15,13 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
         with:
-          node-version: "22"
+          ref: main
+          fetch-depth: 0
 
       - name: Testes do núcleo (datas, fusos, RRULE, .ics, API)
         run: node tests/core.test.js
