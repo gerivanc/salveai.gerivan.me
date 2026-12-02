@@ -1,3 +1,4 @@
+# Verificação manual do site publicado (aba Actions → "Verificar site no ar" → Run workflow).
 name: Verificar site no ar
 
 on:
@@ -15,6 +16,7 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Validar URL
         env:
@@ -31,9 +33,11 @@ jobs:
         run: |
           set -e
           for p in / /style.css /app.js /core.js /ui.js /sw.js /site.webmanifest /favicon.svg /.well-known/security.txt /robots.txt; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$SITE$p")
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 --fail "$SITE$p")
             echo "$code  $p"
             [ "$code" = "200" ] || exit 1
+            size=$(curl -s --max-time 10 "$SITE$p" | wc -c)
+            [ "$size" -gt 0 ] || { echo "$p está vazio"; exit 1; }
           done
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$SITE/nao-existe-$(date +%s)")
           echo "$code  /nao-existe (esperado 404)"
@@ -53,8 +57,18 @@ jobs:
           SITE: ${{ inputs.url }}
         run: |
           host=${SITE#https://}
-          if ! echo | openssl s_client -servername "$host" -connect "$host:443" 2>&1 \
-            | openssl x509 -noout -subject -issuer -enddate; then
+          end_date=$(echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null \
+            | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+          if [ -z "$end_date" ]; then
             echo "Falha ao obter certificado TLS"
+            exit 1
+          fi
+          echo "Certificado válido até: $end_date"
+          end_epoch=$(date -d "$end_date" +%s)
+          now_epoch=$(date +%s)
+          days_left=$(( (end_epoch - now_epoch) / 86400 ))
+          echo "Dias restantes: $days_left"
+          if [ "$days_left" -lt 15 ]; then
+            echo "⚠️ Certificado expira em menos de 15 dias"
             exit 1
           fi
