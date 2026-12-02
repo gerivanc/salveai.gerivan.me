@@ -52,10 +52,17 @@ jobs:
           node -e "
             const fs = require('fs');
             const src = fs.readFileSync('docs/sw.js', 'utf8');
-            const list = src.match(/const ASSETS = \[([\s\S]*?)\]/)[1].match(/'([^']+)'/g).map(s => s.slice(1, -1));
-            const missing = list.filter(p => p !== './' && !fs.existsSync('docs/' + p.replace(/^\.\//, '')));
+            const grab = (name, re) => {
+              const m = src.match(re);
+              if (!m) { console.error('Array ' + name + ' não encontrado no sw.js'); process.exit(1); }
+              return (m[1].match(/'([^']+)'/g) || []).map(s => s.slice(1, -1));
+            };
+            const required = grab('REQUIRED_ASSETS', /const REQUIRED_ASSETS = \[([\s\S]*?)\]/);
+            const optional = grab('OPTIONAL_ASSETS', /const OPTIONAL_ASSETS = \[([\s\S]*?)\]/);
+            const assets = [...new Set([...required, ...optional])];
+            const missing = assets.filter(p => p !== './' && !fs.existsSync('docs/' + p.replace(/^\.\//, '')));
             if (missing.length) { console.error('Faltando:', missing); process.exit(1); }
-            console.log(list.length, 'arquivos conferidos');
+            console.log(assets.length, 'arquivos conferidos');
           "
 
       - name: CSP sem 'unsafe-inline'/'unsafe-eval' e sem script/estilo inline
