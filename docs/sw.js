@@ -1,36 +1,3 @@
-/*
- * Salve aí na sua Agenda (salveai.gerivan.me) - Service Worker (PWA)
- * Copyright © 2026 Gerivan Costa dos Santos
- * GitHub: https://github.com/gerivanc/salveai.gerivan.me
- * MIT License: https://github.com/gerivanc/salveai.gerivan.me/blob/main/LICENSE
- * Version: 1.0.0
- *
- * Purpose:
- *   - Makes the app installable as a Progressive Web App (browsers
- *     require a registered service worker with a fetch handler).
- *   - Lets the whole app (page, scripts, styles, fonts, icons) open even
- *     without a connection, so the installed app always launches and the
- *     calendar sheet, live clock and form keep working offline.
- *
- * Security / data-freshness notes:
- *   - Only same-origin GET requests are handled. Everything that talks to
- *     Google (Calendar API on www.googleapis.com, Google sign-in on
- *     accounts.google.com, the calendar.google.com link) is cross-origin and
- *     is left to the browser untouched: tokens and API responses are NEVER
- *     cached.
- *   - Navigations are stored once, under the clean shell URL ('./'), and only
- *     for the app page itself: prefill links (?titulo=..., ?hora=...,
- *     ?duracao=...) do not create extra cache entries, and the 404 page can
- *     never replace the app shell.
- *   - Requests carrying a query string are not stored, so the cache cannot
- *     grow without bound.
- *
- * Releases:
- *   - Bump CACHE_VERSION on every release so old caches are discarded.
- *     Static assets are stale-while-revalidate: without a bump, a change
- *     (including config.js) only shows up on the second visit.
- */
-
 'use strict';
 
 const CACHE_VERSION = 'salveai-v1.0.0';
@@ -64,29 +31,55 @@ const OPTIONAL_ASSETS = [
 
 const SHELL_PATHS = new Set(['/', '/index.html']);
 
+// Instalação: cacheia REQUIRED com fallback individual, OPTIONAL com log
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
         const cache = await caches.open(CACHE_VERSION);
-        await cache.addAll(REQUIRED_ASSETS);
+        
+        // Cacheia REQUIRED individualmente para evitar falha atômica
         await Promise.all(
-            OPTIONAL_ASSETS.map((url) => cache.add(url).catch(() => undefined))
+            REQUIRED_ASSETS.map(async (url) => {
+                try {
+                    await cache.add(url);
+                } catch (err) {
+                    console.error(`[SW] Falha ao cachear REQUIRED: ${url}`, err);
+                    throw err; // Falha crítica: aborta instalação
+                }
+            })
         );
+        
+        // Cacheia OPTIONAL com log de falhas não-críticas
+        await Promise.all(
+            OPTIONAL_ASSETS.map(async (url) => {
+                try {
+                    await cache.add(url);
+                } catch (err) {
+                    console.warn(`[SW] Asset opcional não cacheado: ${url}`);
+                }
+            })
+        );
+        
         await self.skipWaiting();
     })());
 });
 
+// Ativação: limpa caches antigos e assume controle
 self.addEventListener('activate', (event) => {
     event.waitUntil((async () => {
         const keys = await caches.keys();
         await Promise.all(
             keys
                 .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_VERSION)
-                .map((key) => caches.delete(key))
+                .map((key) => {
+                    console.log(`[SW] Removendo cache antigo: ${key}`);
+                    return caches.delete(key);
+                })
         );
         await self.clients.claim();
     })());
 });
 
+// Interceptação de requests
 self.addEventListener('fetch', (event) => {
     const request = event.request;
 
@@ -103,6 +96,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(staleWhileRevalidate(request, event));
 });
 
+// Estratégia Network-First para navegações
 async function networkFirst(request, url) {
     const cache = await caches.open(CACHE_VERSION);
     try {
@@ -125,6 +119,7 @@ async function networkFirst(request, url) {
     }
 }
 
+// Estratégia Stale-While-Revalidate para assets
 async function staleWhileRevalidate(request, event) {
     const cache = await caches.open(CACHE_VERSION);
     const cached = await cache.match(request, { ignoreSearch: true });
@@ -144,5 +139,16 @@ async function staleWhileRevalidate(request, event) {
     }
 
     const response = await networkUpdate;
-    return response || Response.error();
+    return response || cache.match('./index.html') || Response.error();
 }
+
+// Handler para comunicação com a página principal
+self.addEventListener('message', (event) => {
+    if (event.data === 'SKIP_WAITING') {
+        self.skipWaiting();
+    } else if (event.data === 'CLEAR_CACHE') {
+        caches.keys().then((keys) => {
+            keys.forEach((key) => caches.delete(key));
+        });
+    }
+});
