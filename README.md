@@ -166,7 +166,7 @@ Gratuito, cerca de 10 minutos, sem servidor, sem *client secret* e sem API key.
      googleClientId: '1234567890-abc123.apps.googleusercontent.com'
    };
    ```
-6. Aumente a versão `CACHE` em [`docs/sw.js`](docs/sw.js) (ex.: `salveai-v2`), faça commit e push.
+6. Aumente `CACHE_VERSION` em [`docs/sw.js`](docs/sw.js) (ex.: `salveai-v1.0.1`), faça commit e push.
 
 No primeiro login, o Google mostra **“O Google não verificou este app”**. É o normal para um app em
 modo de teste: clique em **Avançado → Acessar Salve aí na sua Agenda**. Para liberar ao público sem esse
@@ -212,7 +212,7 @@ Depois de aberto uma vez, o app funciona **sem internet**. Para enviar ao Google
 | **Injeção** | Todo texto do usuário entra com `textContent`, nunca `innerHTML`. |
 | **Links externos** | `noopener,noreferrer` e `Referrer-Policy: no-referrer`. |
 | **Fontes** | Auto-hospedadas (SIL OFL 1.1): nenhuma requisição ao Google Fonts. |
-| **Service worker** | Só mesma origem; nunca serve HTML no lugar de JS/CSS; cache versionado. |
+| **Service worker** | Só mesma origem e só `GET`; nada do Google (API, login, tokens) é guardado; páginas pela rede primeiro e demais arquivos *stale-while-revalidate*; links com `?titulo=` não criam entradas novas; a 404 nunca substitui o app; cache versionado (`CACHE_VERSION`). |
 | **Divulgação responsável** | [`SECURITY.md`](SECURITY.md) e [`/.well-known/security.txt`](https://salveai.gerivan.me/.well-known/security.txt) (RFC 9116). |
 
 > ℹ️ O GitHub Pages não permite cabeçalhos HTTP próprios, por isso a CSP vai em `<meta>`.
