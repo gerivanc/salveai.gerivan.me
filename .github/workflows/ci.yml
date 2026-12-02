@@ -4,9 +4,9 @@ name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -15,19 +15,34 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       GIT_DEFAULT_HASH: sha256
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
-          ref: main
           fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
       - name: Testes do núcleo (datas, fusos, RRULE, .ics, API)
         run: node tests/core.test.js
 
       - name: Sintaxe dos scripts
-        run: for f in docs/*.js; do node --check "$f"; done
+        run: |
+          shopt -s nullglob
+          files=(docs/*.js)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "Nenhum arquivo .js em docs/"
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            node --check "$f" || exit 1
+          done
 
       - name: Manifest é JSON válido
         run: node -e "JSON.parse(require('fs').readFileSync('docs/site.webmanifest','utf8'))"
@@ -54,7 +69,7 @@ jobs:
 
       - name: Nenhum segredo no config.js
         run: |
-          if grep -Eqi "client_secret|GOCSPX-|AIza[0-9A-Za-z_-]{20,}" docs/config.js; then
+          if grep -Eqi "client_secret|GOCSPX-|AIza[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[0-9a-zA-Z]{36}|sk-[0-9a-zA-Z]{32,}" docs/config.js; then
             echo "Possível segredo em docs/config.js"; exit 1
           fi
           echo "config.js ok"
