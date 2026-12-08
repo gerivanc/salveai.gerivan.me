@@ -41,7 +41,8 @@
 15. [Integração contínua](#-integração-contínua)
 16. [Limitações conhecidas](#-limitações-conhecidas)
 17. [Próximos passos](#-próximos-passos)
-18. [Créditos e licença](#-créditos-e-licença)
+18. [Documentação do projeto](#-documentação-do-projeto)
+19. [Créditos e licença](#-créditos-e-licença)
 
 ---
 
@@ -166,7 +167,7 @@ Gratuito, cerca de 10 minutos, sem servidor, sem *client secret* e sem API key.
      googleClientId: '1234567890-abc123.apps.googleusercontent.com'
    };
    ```
-6. Aumente `CACHE_VERSION` em [`docs/sw.js`](docs/sw.js) (ex.: `salveai-v1.0.1`), faça commit e push.
+6. Aumente `CACHE_VERSION` em [`docs/sw.js`](docs/sw.js) (ex.: `salveai-v1.0.2`), faça commit e push.
 
 No primeiro login, o Google mostra **“O Google não verificou este app”**. É o normal para um app em
 modo de teste: clique em **Avançado → Acessar Salve aí na sua Agenda**. Para liberar ao público sem esse
@@ -223,6 +224,7 @@ Depois de aberto uma vez, o app funciona **sem internet**. Para enviar ao Google
 ```
 salveai.gerivan.me/
 ├── .github/
+│   ├── ISSUE_TEMPLATE/           # modelos de bug e de sugestão + config.yml
 │   ├── dependabot.yml            # mantém as Actions atualizadas
 │   └── workflows/
 │       ├── ci.yml                # testes e verificações a cada push/PR
@@ -256,10 +258,13 @@ salveai.gerivan.me/
 │   └── og.html                   # arte da prévia social
 ├── tests/
 │   └── core.test.js              # testes do núcleo (Node, sem dependências)
-├── CNAME
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
-└── SECURITY.md
+├── RELEASE.md
+├── SECURITY.md
+└── XRAYCALCULATION.md
 ```
 
 ## 🚀 Publicação: GitHub Pages + domínio próprio
@@ -315,6 +320,17 @@ O workflow [`ci.yml`](.github/workflows/ci.yml) roda a cada push e pull request:
 - [ ] Modelos salvos (“Plantão”, “Aula”, “Consulta”) além dos atalhos por endereço.
 - [ ] Feriados nacionais em vermelho na folhinha, como nas folhinhas de verdade.
 - [ ] Verificação do app no Google para uso público sem aviso.
+
+## 📚 Documentação do projeto
+
+| Arquivo | O que tem |
+|---|---|
+| [`RELEASE.md`](RELEASE.md) | Notas da versão atual, instalação local, uso e como publicar uma nova versão |
+| [`CHANGELOG.md`](CHANGELOG.md) | Histórico de mudanças (Keep a Changelog + SemVer) |
+| [`XRAYCALCULATION.md`](XRAYCALCULATION.md) | Raio-X dos cálculos: fusos e horário de verão, RRULE, link do Google, `.ics`, notificações, API, relógio e folhinha |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Como contribuir: ambiente, padrões de código, CSP, visual e testes |
+| [`SECURITY.md`](SECURITY.md) | Como relatar vulnerabilidades e o modelo de segurança |
+| [Modelos de *issue*](https://github.com/gerivanc/salveai.gerivan.me/issues/new/choose) | Relato de bug e sugestão ou melhoria |
 
 ## 📝 Créditos e licença
 

@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'salveai-v1.0.0';
+const CACHE_VERSION = 'salveai-v1.0.1';
 const CACHE_PREFIX = 'salveai-';
 
 const REQUIRED_ASSETS = [
@@ -139,7 +139,7 @@ async function staleWhileRevalidate(request, event) {
     }
 
     const response = await networkUpdate;
-    return response || cache.match('./index.html') || Response.error();
+    return response || Response.error();
 }
 
 // Handler para comunicação com a página principal
@@ -147,8 +147,12 @@ self.addEventListener('message', (event) => {
     if (event.data === 'SKIP_WAITING') {
         self.skipWaiting();
     } else if (event.data === 'CLEAR_CACHE') {
-        caches.keys().then((keys) => {
-            keys.forEach((key) => caches.delete(key));
-        });
+        event.waitUntil(
+            caches.keys().then((keys) => Promise.all(
+                keys
+                    .filter((key) => key.startsWith(CACHE_PREFIX))
+                    .map((key) => caches.delete(key))
+            ))
+        );
     }
 });

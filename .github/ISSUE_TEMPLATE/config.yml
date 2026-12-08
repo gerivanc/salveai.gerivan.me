@@ -1,0 +1,16 @@
+# Configuração da tela de escolha de issues do Salve aí na sua Agenda.
+# Desativa issues em branco para que cada relato use um modelo.
+# Os modelos (bug_report.md, issue_template.md) são encontrados automaticamente
+# pelo cabeçalho YAML; este arquivo só adiciona os links de contato.
+
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidade de segurança (relato privado)
+    url: https://github.com/gerivanc/salveai.gerivan.me/security/advisories/new
+    about: Não abra issue pública para falhas de segurança. Relate de forma privada pelo GitHub (veja o SECURITY.md).
+  - name: Usar o Salve aí agora
+    url: https://salveai.gerivan.me/
+    about: Abra o app para conferir se o problema continua na versão publicada.
+  - name: Dúvidas ou ajuda
+    url: mailto:ask@gerivan.me
+    about: Fale com o mantenedor por e-mail.

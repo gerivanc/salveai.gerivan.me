@@ -62,6 +62,7 @@ jobs:
             const assets = [...new Set([...required, ...optional])];
             const missing = assets.filter(p => p !== './' && !fs.existsSync('docs/' + p.replace(/^\.\//, '')));
             if (missing.length) { console.error('Faltando:', missing); process.exit(1); }
+            if (!/const CACHE_VERSION = 'salveai-v\d+\.\d+\.\d+'/.test(src)) { console.error('CACHE_VERSION fora do padrão salveai-vX.Y.Z'); process.exit(1); }
             console.log(assets.length, 'arquivos conferidos');
           "
 
