@@ -8,7 +8,7 @@ Obrigado pelo interesse em contribuir com o **🗓️ Salve aí na sua Agenda**!
 
 1. **Leia a documentação**:
    - O [README.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/README.md) traz a visão geral do projeto.
-   - O [XRAYCALCULATION.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/XRAYCALCULATION.md) mostra, por dentro, todos os cálculos: fusos, horário de verão, repetição, link do Google, `.ics`, notificações, relógio e folhinha.
+   - O [SALVEAICALCULATION.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/SALVEAICALCULATION.md) mostra, por dentro, todos os cálculos: fusos, horário de verão, repetição, link do Google, `.ics`, notificações, relógio e folhinha.
    - O [RELEASE.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/RELEASE.md) descreve a versão atual, e o [CHANGELOG.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/CHANGELOG.md), o histórico.
 
 2. **Prepare o ambiente**:
@@ -62,7 +62,7 @@ Obrigado pelo interesse em contribuir com o **🗓️ Salve aí na sua Agenda**!
 
 3. **Faça as alterações**:
    - Cálculos e formatos em `docs/core.js`; formulário, notificações e login em `docs/app.js`; folhinha, relógio, animação e tema em `docs/ui.js`; visual em `docs/style.css`.
-   - Documentação na raiz (`README.md`, `XRAYCALCULATION.md` etc.).
+   - Documentação na raiz (`README.md`, `SALVEAICALCULATION.md` etc.).
 
 4. **Teste as alterações**:
    - Rode `node tests/core.test.js` e adicione casos novos quando mudar uma regra de cálculo.

@@ -38,7 +38,7 @@ Conte o compromisso que você queria marcar e o que faltou. Por exemplo:
 - [ ] Link do Google Agenda / Calendar API / arquivo .ics
 - [ ] App instalado (PWA) ou funcionamento offline
 - [ ] Acessibilidade, tema ou visual
-- [ ] Documentação (README, XRAYCALCULATION, CONTRIBUTING etc.)
+- [ ] Documentação (README, SALVEAICALCULATION, CONTRIBUTING etc.)
 - [ ] Outra: [qual]
 
 ---

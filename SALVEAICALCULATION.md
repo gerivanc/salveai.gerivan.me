@@ -1,4 +1,4 @@
-# 🩻 Cálculos do Salve aí
+# 🗓️ Metodologia de cálculo do Salve aí
 
 Este documento mostra, por dentro, como o **🗓️ Salve aí na sua Agenda** transforma o que você digita em um evento: a conversão do horário local para UTC (com horário de verão), o fim de eventos de dia inteiro, a duração, a repetição (RRULE), o link do Google Agenda, o arquivo `.ics`, as notificações, o corpo da Google Calendar API, a contagem regressiva e as notas da folhinha (dia relativo, fase da lua e dias até o fim do ano).
 

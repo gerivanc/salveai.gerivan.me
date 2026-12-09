@@ -16,7 +16,7 @@ Changelog 	[CHANGELOG.md](https://github.com/gerivanc/salveai.gerivan.me/blob/ma
 
 Notas da versão 	[RELEASE.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/RELEASE.md)
 
-Cálculos 	[XRAYCALCULATION.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/XRAYCALCULATION.md)
+Cálculos 	[SALVEAICALCULATION.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/SALVEAICALCULATION.md)
 
 Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/salveai.gerivan.me/issues/new/choose)
 
@@ -35,7 +35,7 @@ Sem cadastro, sem servidor e sem rastreamento: HTML, CSS e JavaScript puros no G
 - **Correção offline**: quando um script, estilo ou imagem não está no cache, o service worker agora devolve erro de rede em vez de entregar a página `index.html` no lugar do arquivo.
 - **Correção no `CLEAR_CACHE`**: limpa só os caches do Salve aí (`salveai-`), sem tocar nos de outros projetos do mesmo domínio.
 - **CI** volta a conferir o formato de `CACHE_VERSION`.
-- **Documentação**: `SECURITY.md` reescrito, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE.md`, `XRAYCALCULATION.md` e modelos de *issue*.
+- **Documentação**: `SECURITY.md` reescrito, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE.md`, `SALVEAICALCULATION.md` e modelos de *issue*.
 
 ---
 
@@ -158,7 +158,7 @@ O app instalado se atualiza sozinho na próxima vez em que é aberto com interne
 
 1. Registre as mudanças no [CHANGELOG.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/CHANGELOG.md), movendo o bloco `[Unreleased]` para a nova versão com a data.
 2. Aumente `CACHE_VERSION` em `docs/sw.js` (ex.: `salveai-v1.0.2`).
-3. Atualize este `RELEASE.md` e, se mudar algum cálculo, o [XRAYCALCULATION.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/XRAYCALCULATION.md).
+3. Atualize este `RELEASE.md` e, se mudar algum cálculo, o [SALVEAICALCULATION.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/SALVEAICALCULATION.md).
 4. Rode `node tests/core.test.js`, envie para `main` e confira as Actions (CI e *pages-build-deployment*) verdes.
 5. Crie a Release no GitHub com a tag `vX.Y.Z` e rode **Actions → Verificar site no ar**.
 

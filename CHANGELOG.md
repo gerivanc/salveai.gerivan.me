@@ -9,7 +9,8 @@ Todas as mudanças relevantes do 🗓️ **Salve aí na sua Agenda** ficam regis
 
 ## [Unreleased]
 
-Nada por enquanto.
+### Changed
+- Documento de metodologia de cálculo com o nome definitivo **`SALVEAICALCULATION.md`**, no mesmo padrão do `DNAPASSCALCULATION.md`, e título “Metodologia de cálculo do Salve aí”; README, `CONTRIBUTING.md`, `RELEASE.md` e o modelo de sugestão passam a apontar para ele.
 
 ---
 
@@ -21,7 +22,7 @@ Versão de correção (*patch*): ajustes feitos depois do lançamento, correçõ
 - **`CONTRIBUTING.md`**: como preparar o ambiente (Node.js e Python, sem dependências), padrões de código, regras da CSP estrita, diretrizes visuais da folhinha, versionamento do cache offline, testes e fluxo de pull request.
 - **`CHANGELOG.md`**: este histórico, incluindo as etapas de pré-lançamento.
 - **`RELEASE.md`**: notas da versão 1.0.1, com requisitos, instalação local, uso, atalhos por endereço e instalação como app.
-- **`XRAYCALCULATION.md`**: o “raio-X” de todos os cálculos do app, com exemplos gerados pelo próprio `docs/core.js`: conversão de fuso para UTC com horário de verão, fim exclusivo de dia inteiro, duração, RRULE, link do Google Agenda, `.ics` (RFC 5545), notificações, corpo da Calendar API, contagem regressiva, dia relativo, fase da lua e dias até o fim do ano.
+- **`SALVEAICALCULATION.md`**: a metodologia de todos os cálculos do app, com exemplos gerados pelo próprio `docs/core.js`: conversão de fuso para UTC com horário de verão, fim exclusivo de dia inteiro, duração, RRULE, link do Google Agenda, `.ics` (RFC 5545), notificações, corpo da Calendar API, contagem regressiva, dia relativo, fase da lua e dias até o fim do ano.
 - **Modelos de *issue*** em `.github/ISSUE_TEMPLATE/`: `bug_report.md` (relato de bug), `issue_template.md` (sugestão ou melhoria) e `config.yml` (desativa *issue* em branco e aponta segurança para o relato privado).
 
 ### Fixed

@@ -264,7 +264,7 @@ salveai.gerivan.me/
 ├── README.md
 ├── RELEASE.md
 ├── SECURITY.md
-└── XRAYCALCULATION.md
+└── SALVEAICALCULATION.md
 ```
 
 ## 🚀 Publicação: GitHub Pages + domínio próprio
@@ -327,7 +327,7 @@ O workflow [`ci.yml`](.github/workflows/ci.yml) roda a cada push e pull request:
 |---|---|
 | [`RELEASE.md`](RELEASE.md) | Notas da versão atual, instalação local, uso e como publicar uma nova versão |
 | [`CHANGELOG.md`](CHANGELOG.md) | Histórico de mudanças (Keep a Changelog + SemVer) |
-| [`XRAYCALCULATION.md`](XRAYCALCULATION.md) | Raio-X dos cálculos: fusos e horário de verão, RRULE, link do Google, `.ics`, notificações, API, relógio e folhinha |
+| [`SALVEAICALCULATION.md`](SALVEAICALCULATION.md) | Metodologia de cálculo: fusos e horário de verão, RRULE, link do Google, `.ics`, notificações, API, relógio e folhinha |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Como contribuir: ambiente, padrões de código, CSP, visual e testes |
 | [`SECURITY.md`](SECURITY.md) | Como relatar vulnerabilidades e o modelo de segurança |
 | [Modelos de *issue*](https://github.com/gerivanc/salveai.gerivan.me/issues/new/choose) | Relato de bug e sugestão ou melhoria |
