@@ -9,6 +9,14 @@ Todas as mudanças relevantes do 🗓️ **Salve aí na sua Agenda** ficam regis
 
 ## [Unreleased]
 
+### Added
+- **Política de Privacidade e Termos de Uso** em [`docs/privacidade.html`](https://salveai.gerivan.me/privacidade.html), página própria na identidade visual da folhinha (tema dia e noite, resumo “Em 30 segundos” no cartão vermelho, sumário e 14 seções). Explica o que fica no navegador (`salveai:theme` e, só com “Lembrar”, `salveai:prefs`), o cache offline, o que vai para o Google pelo link e pela Calendar API, o escopo `calendar.events`, a conformidade com a Política de Dados do Usuário dos Serviços de API do Google (Uso Limitado), os direitos pela LGPD, as regras de uso e o foro.
+- **`docs/privacidade.css`**: estilos da página nova, que reaproveita o `style.css` e o `theme.js`; CSP própria, sem código inline.
+- **Menu no rodapé** da página principal com os links **Política de Privacidade e Termos de Uso**, **Segurança**, **Relatar um problema** e o e-mail de contato.
+- **`PRIVACIDADE-E-TERMOS.md`** na raiz, com o mesmo texto da página.
+- A página de privacidade no **`docs/sitemap.xml`**.
+- No README, a linha **Privacidade (LGPD)** na tabela de segurança, um resumo da política, os arquivos novos na árvore e na tabela de documentação.
+
 ### Changed
 - Documento de metodologia de cálculo com o nome definitivo **`SALVEAICALCULATION.md`**, no mesmo padrão do `DNAPASSCALCULATION.md`, e título “Metodologia de cálculo do Salve aí”; README, `CONTRIBUTING.md`, `RELEASE.md` e o modelo de sugestão passam a apontar para ele.
 
