@@ -9,6 +9,14 @@ Todas as mudanças relevantes do 🗓️ **Salve aí na sua Agenda** ficam regis
 
 ## [Unreleased]
 
+Sem mudanças pendentes.
+
+---
+
+## [1.0.3] - 2026-12-22
+
+Menu do topo no modelo do ZapDirect, seções com as informações do projeto, rodapé enxuto e a Política de Privacidade e Termos de Uso. O cache passa a ser `salveai-v1.0.3` (o `salveai-v1.0.2` foi uma etapa intermediária do mesmo dia), então o app instalado se atualiza sozinho na próxima abertura com internet.
+
 ### Added
 - **Política de Privacidade e Termos de Uso** em [`docs/privacidade.html`](https://salveai.gerivan.me/privacidade.html), página própria na identidade visual da folhinha (tema dia e noite, resumo “Em 30 segundos” no cartão vermelho, sumário e 14 seções). Explica o que fica no navegador (`salveai:theme` e, só com “Lembrar”, `salveai:prefs`), o cache offline, o que vai para o Google pelo link e pela Calendar API, o escopo `calendar.events`, a conformidade com a Política de Dados do Usuário dos Serviços de API do Google (Uso Limitado), os direitos pela LGPD, as regras de uso e o foro.
 - **`docs/privacidade.css`**: estilos da página nova, que reaproveita o `style.css` e o `theme.js`; CSP própria, sem código inline.
@@ -18,11 +26,13 @@ Todas as mudanças relevantes do 🗓️ **Salve aí na sua Agenda** ficam regis
 - A página de privacidade no **`docs/sitemap.xml`**.
 - No README, a linha **Privacidade (LGPD)** na tabela de segurança, um resumo da política, os arquivos novos na árvore e na tabela de documentação.
 
+### Fixed
+- **Página nova com estilo antigo**: o `docs/sw.js` entregava primeiro o CSS e o JavaScript guardados, então a primeira visita depois de uma atualização podia aparecer desalinhada. Agora esses arquivos vêm da rede primeiro, e o cache fica para quando não há internet.
+- **Rolagem lateral na `docs/privacidade.html`** em telas de 320 px ou com zoom alto.
+
 ### Changed
-- **Rodapé único**: `docs/index.html` usa o mesmo rodapé de `docs/privacidade.html`. A Política de Privacidade passa a ter link no menu do topo; os canais de segurança e de relato de problemas continuam na seção Contato da política.
+- **Rodapé único**: `docs/index.html` usa o mesmo rodapé de três linhas de `docs/privacidade.html`. A Política de Privacidade passa a ter link no menu do topo; os canais de segurança e de relato de problemas continuam na seção Contato da política.
 - Cabeçalho de `docs/privacidade.html` na mesma barra fixa, com o botão de voltar.
-- `docs/privacidade.html` não transborda mais na horizontal em telas de 320 px (ou com zoom alto).
-- Cache offline em `salveai-v1.0.3`; CSS e JavaScript passam a vir da rede primeiro, para uma página nova não abrir com estilo ou script antigo.
 - Documento de metodologia de cálculo com o nome definitivo **`SALVEAICALCULATION.md`**, no mesmo padrão do `DNAPASSCALCULATION.md`, e título “Metodologia de cálculo do Salve aí”; README, `CONTRIBUTING.md`, `RELEASE.md` e o modelo de sugestão passam a apontar para ele.
 
 ---

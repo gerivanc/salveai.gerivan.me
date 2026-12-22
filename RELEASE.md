@@ -1,10 +1,10 @@
-# Salve aí na sua Agenda v1.0.1
+# Salve aí na sua Agenda v1.0.3
 
-**Data da versão:** 8 de dezembro de 2026
+**Data da versão:** 22 de dezembro de 2026
 
 Publicado em 	2026/12/01
 
-Última atualização 	2026/12/08
+Última atualização 	2026/12/22
 
 App web 	[Salve aí na sua Agenda](https://salveai.gerivan.me/)
 
@@ -24,13 +24,24 @@ Relatar problemas 	[Abrir uma *issue*](https://github.com/gerivanc/salveai.geriv
 
 ## 📋 Visão geral
 
-O **🗓️ Salve aí na sua Agenda** v1.0.1 está no ar! Esta versão de correção traz um service worker mais seguro offline e a documentação completa do projeto, sobre a base da v1.0.0, a primeira versão pública de um app web gratuito que leva o compromisso do “marca aí” ao **Google Agenda** em segundos. Você preenche o que, quando, onde e como quer ser avisado; uma **folhinha de parede** mostra o evento ao vivo, com relógio e contagem regressiva; e um clique leva tudo para a sua agenda.
+O **🗓️ Salve aí na sua Agenda** v1.0.3 está no ar! Esta versão traz o menu do topo com as informações do projeto, um rodapé mais enxuto e a Política de Privacidade e Termos de Uso, sobre a base da v1.0.0, a primeira versão pública de um app web gratuito que leva o compromisso do “marca aí” ao **Google Agenda** em segundos. Você preenche o que, quando, onde e como quer ser avisado; uma **folhinha de parede** mostra o evento ao vivo, com relógio e contagem regressiva; e um clique leva tudo para a sua agenda.
 
 Sem cadastro, sem servidor e sem rastreamento: HTML, CSS e JavaScript puros no GitHub Pages, com CSP estrita, funcionando offline e instalável no celular e no computador.
 
 ---
 
-## 🩹 Nesta versão (1.0.1)
+## 🆕 Nesta versão (1.0.3)
+
+- **Menu no topo**, em desktop e mobile: Demonstração, Como funciona, Recursos, Formatos, Documentação, Dúvidas, Privacidade e Termos e Ver no GitHub. Em telas de até 1200 px, os itens ficam no botão ☰.
+- **Seções novas** na página principal, abaixo do formulário: Como funciona, Recursos, Formatos, Documentação e Dúvidas.
+- **Rodapé enxuto**, igual na página principal e na de privacidade.
+- **[Política de Privacidade e Termos de Uso](https://salveai.gerivan.me/privacidade.html)**: o que fica no navegador, o que vai para o Google, os direitos pela LGPD e as regras de uso.
+- **Correção na atualização**: o CSS e o JavaScript agora vêm da rede primeiro, para uma página nova não abrir com estilo antigo. Sem internet, o app continua abrindo pelo cache.
+- **Correção na página de privacidade**: fim da rolagem lateral em telas de 320 px ou com zoom alto.
+
+---
+
+## 🩹 Na versão anterior (1.0.1)
 
 - **Correção offline**: quando um script, estilo ou imagem não está no cache, o service worker agora devolve erro de rede em vez de entregar a página `index.html` no lugar do arquivo.
 - **Correção no `CLEAR_CACHE`**: limpa só os caches do Salve aí (`salveai-`), sem tocar nos de outros projetos do mesmo domínio.
@@ -52,7 +63,7 @@ Sem cadastro, sem servidor e sem rastreamento: HTML, CSS e JavaScript puros no G
 - **Tema dia e noite**, **PWA** instalável com capturas de tela, atalhos no ícone e funcionamento offline.
 - **Segurança**: CSP estrita sem código inline, token OAuth só na memória da aba, fontes auto-hospedadas, `security.txt` e CI que bloqueia segredos.
 
-- **Service worker** no padrão do DOMAIN X-RAY (arquivos obrigatórios e opcionais, *network-first* para páginas e *stale-while-revalidate* para os demais), com CI, verificação do site no ar e Dependabot reforçados.
+- **Service worker** no padrão do DOMAIN X-RAY (arquivos obrigatórios e opcionais, *network-first* para páginas, CSS e JavaScript e *stale-while-revalidate* para os demais), com CI, verificação do site no ar e Dependabot reforçados.
 
 ---
 
@@ -157,7 +168,7 @@ O app instalado se atualiza sozinho na próxima vez em que é aberto com interne
 # 🚀 Publicando uma nova versão
 
 1. Registre as mudanças no [CHANGELOG.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/CHANGELOG.md), movendo o bloco `[Unreleased]` para a nova versão com a data.
-2. Aumente `CACHE_VERSION` em `docs/sw.js` (ex.: `salveai-v1.0.2`).
+2. Aumente `CACHE_VERSION` em `docs/sw.js` (ex.: `salveai-v1.0.4`).
 3. Atualize este `RELEASE.md` e, se mudar algum cálculo, o [SALVEAICALCULATION.md](https://github.com/gerivanc/salveai.gerivan.me/blob/main/SALVEAICALCULATION.md).
 4. Rode `node tests/core.test.js`, envie para `main` e confira as Actions (CI e *pages-build-deployment*) verdes.
 5. Crie a Release no GitHub com a tag `vX.Y.Z` e rode **Actions → Verificar site no ar**.
