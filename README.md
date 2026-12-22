@@ -213,7 +213,7 @@ Depois de aberto uma vez, o app funciona **sem internet**. Para enviar ao Google
 | **Injeção** | Todo texto do usuário entra com `textContent`, nunca `innerHTML`. |
 | **Links externos** | `noopener,noreferrer` e `Referrer-Policy: no-referrer`. |
 | **Fontes** | Auto-hospedadas (SIL OFL 1.1): nenhuma requisição ao Google Fonts. |
-| **Service worker** | Só mesma origem e só `GET`; nada do Google (API, login, tokens) é guardado; páginas pela rede primeiro e demais arquivos *stale-while-revalidate*; links com `?titulo=` não criam entradas novas; a 404 nunca substitui o app; cache versionado (`CACHE_VERSION`). |
+| **Service worker** | Só mesma origem e só `GET`; nada do Google (API, login, tokens) é guardado; páginas, CSS e JavaScript pela rede primeiro e demais arquivos *stale-while-revalidate*; links com `?titulo=` não criam entradas novas; a 404 nunca substitui o app; cache versionado (`CACHE_VERSION`). |
 | **Divulgação responsável** | [`SECURITY.md`](SECURITY.md) e [`/.well-known/security.txt`](https://salveai.gerivan.me/.well-known/security.txt) (RFC 9116). |
 | **Privacidade (LGPD)** | [Política de Privacidade e Termos de Uso](https://salveai.gerivan.me/privacidade.html), com link no menu do site, e o mesmo texto em [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md). |
 
@@ -243,6 +243,7 @@ salveai.gerivan.me/
 │   ├── privacidade.html          # Política de Privacidade e Termos de Uso (link no menu do site)
 │   ├── privacidade.css           # estilos próprios da página de privacidade
 │   ├── style.css                 # identidade visual (dia e noite)
+│   ├── secoes.css                # seções abertas pelo menu (Como funciona, Recursos, Formatos...)
 │   ├── theme.js                  # aplica o tema antes da primeira pintura
 │   ├── config.js                 # Client ID opcional (modo API)
 │   ├── core.js                   # lógica pura: fusos, RRULE, link, .ics, API

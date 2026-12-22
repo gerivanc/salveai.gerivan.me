@@ -39,6 +39,7 @@
   <link rel="preload" href="fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="secoes.css">
 
   <!-- Aplica o tema antes da primeira pintura (arquivo externo: a CSP não aceita script inline). -->
   <script src="theme.js"></script>
@@ -57,12 +58,12 @@
         <span class="brand-name">Salve aí<span class="brand-tail">na sua Agenda</span></span>
       </a>
       <nav id="siteNav" class="site-nav" aria-label="Navegação principal">
-        <a href="#o-que">O quê</a>
-        <a href="#quando">Quando</a>
-        <a href="#onde">Onde</a>
-        <a href="#avisos">Notificações</a>
-        <a href="#repetir">Repetir</a>
-        <a href="#convidados">Convidados</a>
+        <a href="#demo">Demonstração</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#formatos">Formatos</a>
+        <a href="#documentacao">Documentação</a>
+        <a href="#duvidas">Dúvidas</a>
         <a href="privacidade.html" title="Política de Privacidade e Termos de Uso">Privacidade e Termos</a>
         <a class="nav-gh" href="https://github.com/gerivanc/salveai.gerivan.me" target="_blank" rel="noopener noreferrer">
           GitHub
@@ -74,7 +75,7 @@
           <span class="tool-icon" aria-hidden="true">☾</span><span class="tool-text">Noite</span>
         </button>
         <a class="tool header-cta" href="https://github.com/gerivanc/salveai.gerivan.me" target="_blank" rel="noopener noreferrer">
-          <svg class="tool-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <svg class="tool-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
           Ver no GitHub
         </a>
         <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menu de navegação">
@@ -84,7 +85,8 @@
     </div>
   </header>
 
-  <main class="stage">
+  <main>
+  <div class="stage" id="demo">
     <!-- ===== A folhinha: pré-visualização ao vivo do evento ===== -->
     <aside class="wall" aria-labelledby="previewTitle">
       <h2 id="previewTitle" class="sr">Pré-visualização do evento</h2>
@@ -133,7 +135,7 @@
     <form id="form" class="pad" novalidate autocomplete="off" aria-describedby="urlInfo">
       <div id="errors" class="errors" role="alert" tabindex="-1" hidden></div>
 
-      <section id="o-que" class="block" aria-labelledby="hWhat">
+      <section class="block" aria-labelledby="hWhat">
         <h2 id="hWhat" class="block-title">O que vai ser?</h2>
         <label class="field">
           <span class="field-label">Título <abbr title="obrigatório">*</abbr></span>
@@ -142,7 +144,7 @@
         </label>
       </section>
 
-      <section id="quando" class="block" aria-labelledby="hWhen">
+      <section class="block" aria-labelledby="hWhen">
         <h2 id="hWhen" class="block-title">Quando?</h2>
 
         <label class="switch">
@@ -183,7 +185,7 @@
         </label>
       </section>
 
-      <section id="onde" class="block" aria-labelledby="hWhere">
+      <section class="block" aria-labelledby="hWhere">
         <h2 id="hWhere" class="block-title">Onde? E mais detalhes</h2>
         <label class="field">
           <span class="field-label">Local</span>
@@ -195,7 +197,7 @@
         </label>
       </section>
 
-      <section id="avisos" class="block notif" aria-labelledby="notifTitle" aria-describedby="notifHint">
+      <section class="block notif" aria-labelledby="notifTitle" aria-describedby="notifHint">
         <h2 id="notifTitle" class="block-title">Me avisa quando?</h2>
         <label class="switch">
           <input id="useDefault" type="checkbox">
@@ -212,7 +214,7 @@
         <p id="notifHint" class="hint"></p>
       </section>
 
-      <details id="repetir" class="fold">
+      <details class="fold">
         <summary>Repetir</summary>
         <div class="fold-body">
           <div class="grid2">
@@ -255,7 +257,7 @@
         </div>
       </details>
 
-      <details id="convidados" class="fold">
+      <details class="fold">
         <summary>Convidados e conta Google</summary>
         <div class="fold-body">
           <label class="field">
@@ -290,6 +292,97 @@
       </div>
       <p class="hint kbd-hint">Atalho: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> abre no Google Agenda.</p>
     </form>
+  </div>
+
+  <section class="info" id="como-funciona" aria-labelledby="h-como-funciona">
+    <h2 class="info-title" id="h-como-funciona">Como funciona</h2>
+    <p class="info-sub">Do “marca aí” à agenda em três passos.</p>
+    <ol class="cards">
+      <li class="card step"><span class="step-num" aria-hidden="true">1</span><h3>Preencha o compromisso</h3><p>O título e a data bastam. Local, repetição, notificações e convidados são opcionais.</p></li>
+      <li class="card step"><span class="step-num" aria-hidden="true">2</span><h3>Confira na folhinha</h3><p>Ela mostra ao vivo o dia da semana, o horário e quanto falta para o evento.</p></li>
+      <li class="card step"><span class="step-num" aria-hidden="true">3</span><h3>Salve na agenda</h3><p>“Abrir no Google Agenda” leva o evento pronto para a tela do Google. Você confere e salva.</p></li>
+    </ol>
+  </section>
+
+  <section class="info" id="recursos" aria-labelledby="h-recursos">
+    <h2 class="info-title" id="h-recursos">Recursos</h2>
+    <p class="info-sub">O que o Salve aí faz por você.</p>
+    <ul class="cards">
+      <li class="card"><h3>Sem cadastro</h3><p>Não existe conta no Salve aí, nem servidor próprio, cookies ou estatísticas de acesso.</p></li>
+      <li class="card"><h3>Relógio e contagem</h3><p>A folhinha traz a data de hoje, o relógio ao vivo e o tempo que falta para o evento.</p></li>
+      <li class="card"><h3>Durações rápidas</h3><p>De 15 minutos a 4 horas em um toque, ou dia inteiro, inclusive por vários dias.</p></li>
+      <li class="card"><h3>Repetição e fuso</h3><p>Todo dia, semana, mês ou ano, com o fuso do seu aparelho ou outro que você escolher.</p></li>
+      <li class="card"><h3>Notificações e convidados</h3><p>Até 5 avisos por evento, no app ou por e-mail, e convidados pelo endereço de e-mail.</p></li>
+      <li class="card"><h3>Instala e abre offline</h3><p>Funciona como app no celular e no computador. Só o envio ao Google precisa de internet.</p></li>
+    </ul>
+  </section>
+
+  <section class="info" id="formatos" aria-labelledby="h-formatos">
+    <h2 class="info-title" id="h-formatos">Formatos</h2>
+    <p class="info-sub">As formas de levar o evento para a sua agenda.</p>
+    <div class="card info-table">
+      <table>
+        <thead><tr><th scope="col">Botão</th><th scope="col">O que você recebe</th><th scope="col">Notificações</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Abrir no Google Agenda</th><td data-label="O que você recebe">Link com o evento preenchido</td><td data-label="Notificações">Ajuste na tela do Google antes de salvar</td></tr>
+          <tr><th scope="row">Baixar .ics</th><td data-label="O que você recebe">Arquivo para Outlook, Apple Calendar e Thunderbird</td><td data-label="Notificações">Vão no arquivo</td></tr>
+          <tr><th scope="row">Copiar link</th><td data-label="O que você recebe">O mesmo link do Google Agenda, para enviar a alguém</td><td data-label="Notificações">Não vão no link</td></tr>
+          <tr><th scope="row">Salvar com notificações</th><td data-label="O que você recebe">Evento criado direto na conta Google, quando esse login está ativo no site</td><td data-label="Notificações">Aplicadas automaticamente</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="info" id="documentacao" aria-labelledby="h-documentacao">
+    <h2 class="info-title" id="h-documentacao">Documentação</h2>
+    <p class="info-sub">Os documentos do projeto ficam no GitHub. Encontrou um problema? <a href="https://github.com/gerivanc/salveai.gerivan.me/issues/new/choose" rel="noopener noreferrer">Abra um relato</a>.</p>
+    <div class="card">
+      <ul class="docs-list">
+        <li><a href="https://github.com/gerivanc/salveai.gerivan.me/blob/main/README.md" rel="noopener noreferrer">README.md</a>: visão geral, atalhos por endereço, instalação e estrutura</li>
+        <li><a href="https://github.com/gerivanc/salveai.gerivan.me/blob/main/SALVEAICALCULATION.md" rel="noopener noreferrer">SALVEAICALCULATION.md</a>: como datas, fusos e repetições são calculados</li>
+        <li><a href="https://github.com/gerivanc/salveai.gerivan.me/blob/main/CHANGELOG.md" rel="noopener noreferrer">CHANGELOG.md</a>: histórico de mudanças</li>
+        <li><a href="https://github.com/gerivanc/salveai.gerivan.me/blob/main/RELEASE.md" rel="noopener noreferrer">RELEASE.md</a>: notas da versão</li>
+        <li><a href="https://github.com/gerivanc/salveai.gerivan.me/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">CONTRIBUTING.md</a>: como contribuir</li>
+        <li><a href="https://github.com/gerivanc/salveai.gerivan.me/blob/main/SECURITY.md" rel="noopener noreferrer">SECURITY.md</a>: como relatar uma falha de segurança</li>
+        <li><a href="https://github.com/gerivanc/salveai.gerivan.me/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a>: licença MIT</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="info" id="duvidas" aria-labelledby="h-duvidas">
+    <h2 class="info-title" id="h-duvidas">Dúvidas</h2>
+    <p class="info-sub">Respostas rápidas.</p>
+    <div class="card faq">
+      <details class="fold">
+        <summary>Preciso criar uma conta no Salve aí?</summary>
+        <div class="fold-body"><p>Não. Para salvar o evento, você usa a sua própria conta Google.</p></div>
+      </details>
+      <details class="fold">
+        <summary>O que eu digito fica guardado?</summary>
+        <div class="fold-body"><p>O título, o local e a descrição ficam só na memória da aba e vão para o Google quando você clica para salvar. No aparelho ficam o tema e, se você marcar “Lembrar”, o fuso, a conta e as notificações. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p></div>
+      </details>
+      <details class="fold">
+        <summary>Por que as notificações não foram junto no link?</summary>
+        <div class="fold-body"><p>O link do Google Agenda não aceita notificações. Ajuste na tela do Google antes de salvar ou baixe o arquivo .ics, que leva os avisos.</p></div>
+      </details>
+      <details class="fold">
+        <summary>Funciona no iPhone e no Android?</summary>
+        <div class="fold-body"><p>Sim, direto no navegador. Para instalar no Android, use o menu do Chrome. No iPhone, use Compartilhar e “Adicionar à Tela de Início”.</p></div>
+      </details>
+      <details class="fold">
+        <summary>Funciona sem internet?</summary>
+        <div class="fold-body"><p>Sim. Depois da primeira visita, a página abre offline. Só o envio ao Google precisa de conexão.</p></div>
+      </details>
+      <details class="fold">
+        <summary>O Salve aí é um site oficial do Google?</summary>
+        <div class="fold-body"><p>Não. É um projeto independente, de código aberto, sem vínculo com o Google.</p></div>
+      </details>
+      <details class="fold">
+        <summary>Posso usar o código no meu projeto?</summary>
+        <div class="fold-body"><p>Sim. A licença é a MIT: use, estude, modifique e redistribua, mantendo o aviso de copyright.</p></div>
+      </details>
+    </div>
+  </section>
   </main>
 
   <footer class="colophon">
