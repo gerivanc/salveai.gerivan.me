@@ -78,38 +78,92 @@ abbr[title] { text-decoration: none; color: var(--red); }
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 .skip {
-  position: absolute; left: 12px; top: -60px; z-index: 10;
+  position: absolute; left: 12px; top: -60px; z-index: 100;
   background: var(--btn-bg); color: var(--btn-fg); padding: 10px 14px; border-radius: 8px;
 }
 .skip:focus { top: 12px; }
 [hidden] { display: none !important; }
 
 /* ---------- cabeçalho ---------- */
+/* barra fixa: marca, menu e ferramentas; abaixo de 1120px o menu vira o botão ☰ */
+:root { --bar-h: 72px; }
+html { scroll-padding-top: calc(var(--bar-h) + env(safe-area-inset-top) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .masthead {
-  max-width: 1120px; margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) 20px 8px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: sticky; top: 0; z-index: 60;
+  padding-top: env(safe-area-inset-top);
+  background: var(--wall);
+  border-bottom: 2px solid var(--line);
+  transition: background-color .3s ease;
 }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--heading); }
-.brand-mark { width: 48px; height: 48px; flex: none; }
+.masthead-inner {
+  max-width: 1200px; height: var(--bar-h); margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--heading); }
+.brand-mark { width: 44px; height: 44px; flex: none; }
 .brand-name {
-  font: 900 clamp(2.1rem, 5vw, 3.1rem)/.85 var(--display);
+  font: 900 2.1rem/.85 var(--display);
   letter-spacing: .005em;
 }
 .brand-tail {
   display: block;
-  font: 700 .42em/1.2 var(--body);
+  font: 700 .9rem/1.1 var(--body);
   letter-spacing: .01em;
   color: var(--text);
-  margin-top: .3em;
+  margin-top: .2em;
 }
-.masthead-tools { display: flex; gap: 8px; }
+.site-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.site-nav a {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px;
+  font: 700 .95rem/1.2 var(--body); color: var(--text);
+  text-decoration: none; white-space: nowrap; border-radius: 10px;
+}
+.site-nav a:hover { background: var(--soft); color: var(--heading); }
+/* parte do formulário em uso: sublinhado em tinta */
+.site-nav a[aria-current] { color: var(--heading); box-shadow: inset 0 -4px 0 var(--focus); border-radius: 10px 10px 0 0; }
+.site-nav .nav-gh { display: none; }
+.masthead-tools { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.site-nav + .masthead-tools { margin-left: 0; }
+.nav-toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0;
+  color: var(--btn-fg); background: var(--btn-bg);
+  border: 2px solid var(--btn-bg); border-radius: 12px; cursor: pointer;
+}
+.nav-toggle path { transform-box: fill-box; transform-origin: center; transition: transform .2s ease, opacity .2s ease; }
+.nav-toggle[aria-expanded="true"] path:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] path:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 1120px) {
+  .site-nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 2px;
+    max-height: calc(100vh - var(--bar-h)); overflow-y: auto;
+    padding: 10px 20px 18px;
+    background: var(--pad); border-bottom: 2px solid var(--line);
+    box-shadow: 0 14px 0 -6px rgba(20, 28, 85, .18);
+  }
+  .site-nav.open { display: flex; }
+  .site-nav a { min-height: 48px; padding: 10px 12px; font-size: 1.05rem; }
+  .site-nav a[aria-current] { box-shadow: inset 5px 0 0 var(--focus); border-radius: 0 10px 10px 0; background: var(--soft); }
+  .site-nav .nav-gh { display: inline-flex; }
+  .tool.header-cta { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .site-nav + .masthead-tools { margin-left: auto; }
+}
+/* celular deitado: a barra rola com a página para sobrar altura */
+@media (max-height: 480px) {
+  .masthead { position: relative; }
+  html { scroll-padding-top: 16px; }
+}
 .tool {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; padding: 6px 14px;
+  min-height: 44px; padding: 6px 14px;
   font: 700 .9rem var(--body); color: var(--heading);
   background: transparent; border: 2px solid currentColor; border-radius: 999px;
-  text-decoration: none; cursor: pointer;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
 }
 .tool:hover { background: var(--soft); }
 .tool-icon { font-size: 1rem; line-height: 1; }
@@ -126,7 +180,7 @@ abbr[title] { text-decoration: none; color: var(--red); }
     justify-content: center; align-items: start; gap: 56px;
     padding-top: 28px;
   }
-  .wall { position: sticky; top: 24px; }
+  .wall { position: sticky; top: calc(var(--bar-h) + 24px); }
 }
 
 /* ---------- a folhinha ---------- */
@@ -489,6 +543,7 @@ kbd { font: 700 .8rem var(--body); border: 1.5px solid var(--line); border-radiu
   font-size: .9rem; color: var(--text); text-align: center;
 }
 .colophon p { margin: 0 0 8px; }
+.legal-footer-nav a { font-weight: 700; }
 
 /* ---------- movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -500,9 +555,10 @@ kbd { font: 700 .8rem var(--body); border: 1.5px solid var(--line); border-radiu
 /* ---------- ajustes de celular ---------- */
 .brand-name { white-space: nowrap; }
 @media (max-width: 520px) {
-  .masthead { padding-left: 16px; padding-right: 16px; }
+  .masthead-inner { padding-left: 14px; padding-right: 14px; }
+  .site-nav { padding-left: 14px; padding-right: 14px; }
   .brand-mark { width: 40px; height: 40px; }
-  .tool { padding: 6px 10px; }
+  .tool { padding: 6px 10px; min-width: 48px; min-height: 48px; justify-content: center; }
   .tool .tool-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .stage { padding-left: 14px; padding-right: 14px; }
   .pad { padding: 4px 18px 18px; }
