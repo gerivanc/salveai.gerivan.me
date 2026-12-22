@@ -2,6 +2,7 @@
    - desenha a folhinha ao vivo a partir do evento (recebido de app.js)
    - arranca a folha e carimba "Salvo aí!" quando o evento é enviado
    - alterna o tema dia/noite
+   - abre o menu no celular e marca nele a parte do formulário em uso
    Só lê dados; nunca usa innerHTML. */
 (function () {
   'use strict';
@@ -24,6 +25,47 @@
     paintThemeButton();
   });
   paintThemeButton();
+
+  /* ---------- menu ---------- */
+  const navToggle = $('navToggle');
+  const siteNav = $('siteNav');
+  const isOpen = () => navToggle.getAttribute('aria-expanded') === 'true';
+
+  function setMenu(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    siteNav.classList.toggle('open', open);
+  }
+  function markCurrent(id) {
+    siteNav.querySelectorAll('a[href^="#"]').forEach((a) => {
+      if (a.hash === `#${id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  navToggle.addEventListener('click', () => setMenu(!isOpen()));
+  siteNav.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    setMenu(false);
+    const target = link.getAttribute('href').startsWith('#') && $(link.hash.slice(1));
+    if (!target) return;
+    if (target.tagName === 'DETAILS') target.open = true;
+    markCurrent(target.id);
+  });
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !e.target.closest('.masthead')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { setMenu(false); navToggle.focus(); }
+  });
+  window.matchMedia('(max-width: 1120px)').addEventListener('change', () => setMenu(false));
+
+  function markFrom(el) {
+    const part = el && el.closest && el.closest('#form > section[id], #form > details[id]');
+    if (part) markCurrent(part.id);
+  }
+  document.addEventListener('focusin', (e) => markFrom(e.target));
+  markFrom(document.activeElement);
 
   /* ---------- a folhinha ---------- */
   const f = {

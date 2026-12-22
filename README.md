@@ -215,7 +215,7 @@ Depois de aberto uma vez, o app funciona **sem internet**. Para enviar ao Google
 | **Fontes** | Auto-hospedadas (SIL OFL 1.1): nenhuma requisição ao Google Fonts. |
 | **Service worker** | Só mesma origem e só `GET`; nada do Google (API, login, tokens) é guardado; páginas pela rede primeiro e demais arquivos *stale-while-revalidate*; links com `?titulo=` não criam entradas novas; a 404 nunca substitui o app; cache versionado (`CACHE_VERSION`). |
 | **Divulgação responsável** | [`SECURITY.md`](SECURITY.md) e [`/.well-known/security.txt`](https://salveai.gerivan.me/.well-known/security.txt) (RFC 9116). |
-| **Privacidade (LGPD)** | [Política de Privacidade e Termos de Uso](https://salveai.gerivan.me/privacidade.html), com link no rodapé do site, e o mesmo texto em [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md). |
+| **Privacidade (LGPD)** | [Política de Privacidade e Termos de Uso](https://salveai.gerivan.me/privacidade.html), com link no menu do site, e o mesmo texto em [`PRIVACIDADE-E-TERMOS.md`](PRIVACIDADE-E-TERMOS.md). |
 
 > 🔏 **Política de Privacidade e Termos de Uso:** explica o que fica no seu navegador (tema e, se você pedir, fuso, conta e notificações), o que vai para o Google e quando, o uso opcional da Google Calendar API (escopo `calendar.events`, conforme a Política de Dados do Usuário dos Serviços de API do Google e seus requisitos de Uso Limitado), os seus direitos pela LGPD e as regras de uso. Leia em [salveai.gerivan.me/privacidade.html](https://salveai.gerivan.me/privacidade.html). Esse endereço também serve como link da política de privacidade na tela de consentimento OAuth do Google Cloud.
 
@@ -240,7 +240,7 @@ salveai.gerivan.me/
 │   ├── CNAME                     # salveai.gerivan.me
 │   ├── index.html                # a página
 │   ├── 404.html                  # “Essa folha já foi arrancada”
-│   ├── privacidade.html          # Política de Privacidade e Termos de Uso (link no rodapé do site)
+│   ├── privacidade.html          # Política de Privacidade e Termos de Uso (link no menu do site)
 │   ├── privacidade.css           # estilos próprios da página de privacidade
 │   ├── style.css                 # identidade visual (dia e noite)
 │   ├── theme.js                  # aplica o tema antes da primeira pintura

@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'salveai-v1.0.1';
+const CACHE_VERSION = 'salveai-v1.0.2';
 const CACHE_PREFIX = 'salveai-';
 
 const REQUIRED_ASSETS = [
