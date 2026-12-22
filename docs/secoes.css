@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Salve aí na sua Agenda · seções abaixo do formulário, abertas pelo menu
+   (Como funciona, Recursos, Formatos, Documentação e Dúvidas)
+   ========================================================================== */
+
+.info { max-width: 1126px; margin: 0 auto; padding: 40px 20px; }
+.info + .info { padding-top: 24px; }
+.info-title {
+  margin: 0;
+  font: 900 clamp(2.2rem, 5vw, 3rem)/.95 var(--display);
+  letter-spacing: .005em; color: var(--heading);
+}
+.info-sub { max-width: 62ch; margin: 10px 0 22px; font-size: 1.05rem; }
+.info a { font-weight: 700; }
+
+.cards {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+.card {
+  color: var(--text); background: var(--pad);
+  border: 2px solid var(--line); border-radius: 16px; padding: 18px 20px;
+}
+.card h3 { margin: 0 0 6px; font: 700 1.5rem/1.05 var(--display); letter-spacing: .01em; color: var(--heading); }
+.card p { margin: 0; line-height: 1.6; }
+/* passos: folhas numeradas, com a faixa vermelha da folhinha */
+.step { border-top: 14px solid var(--red); }
+.step-num { display: block; font: 900 4rem/.9 var(--display); color: var(--heading); }
+
+.info-table { overflow-x: auto; padding: 6px 20px; }
+.info-table table { width: 100%; border-collapse: collapse; }
+.info-table th, .info-table td { padding: 14px 12px 14px 0; text-align: left; vertical-align: top; }
+.info-table thead th { color: var(--heading); }
+.info-table tbody tr { border-top: 2px dotted var(--line); }
+@media (max-width: 640px) {
+  .info-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .info-table tr, .info-table th, .info-table td { display: block; }
+  .info-table tbody tr { padding: 14px 0; }
+  .info-table tbody tr:first-child { border-top: 0; }
+  .info-table tbody th, .info-table tbody td { padding: 2px 0; }
+  .info-table td::before { content: attr(data-label) ": "; font-weight: 700; }
+}
+.info code { overflow-wrap: anywhere; font: 700 .95em var(--body); }
+
+.docs-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.docs-list li::marker { color: var(--red); }
+:root[data-theme="noite"] .docs-list li::marker { color: var(--yellow); }
+.docs-list a { color: var(--heading); overflow-wrap: anywhere; }
+
+.faq { padding: 2px 20px; }
+.faq .fold > summary { gap: 14px; padding: 14px 0; font: 700 1.1rem/1.35 var(--body); }
+.faq .fold > summary::after { flex: none; }
+.faq p { margin: 0; line-height: 1.6; }

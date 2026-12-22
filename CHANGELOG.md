@@ -12,7 +12,8 @@ Todas as mudanças relevantes do 🗓️ **Salve aí na sua Agenda** ficam regis
 ### Added
 - **Política de Privacidade e Termos de Uso** em [`docs/privacidade.html`](https://salveai.gerivan.me/privacidade.html), página própria na identidade visual da folhinha (tema dia e noite, resumo “Em 30 segundos” no cartão vermelho, sumário e 14 seções). Explica o que fica no navegador (`salveai:theme` e, só com “Lembrar”, `salveai:prefs`), o cache offline, o que vai para o Google pelo link e pela Calendar API, o escopo `calendar.events`, a conformidade com a Política de Dados do Usuário dos Serviços de API do Google (Uso Limitado), os direitos pela LGPD, as regras de uso e o foro.
 - **`docs/privacidade.css`**: estilos da página nova, que reaproveita o `style.css` e o `theme.js`; CSP própria, sem código inline.
-- **Menu no topo** da página principal, com a mesma estrutura do ZapDirect e as cores da folhinha: barra fixa com links para cada parte do formulário (O quê, Quando, Onde, Notificações, Repetir e Convidados), **Privacidade e Termos** e **Ver no GitHub**. Em telas de até 1120 px vira o botão ☰. O menu destaca a parte do formulário em uso e abre sozinho as seções recolhidas.
+- **Menu no topo** da página principal, no mesmo modelo do ZapDirect e com as cores da folhinha: Demonstração, Como funciona, Recursos, Formatos, Documentação, Dúvidas, Privacidade e Termos e **Ver no GitHub**. Em telas de até 1200 px vira o botão ☰.
+- **Seções novas** abaixo do formulário, abertas pelo menu: Como funciona, Recursos, Formatos, Documentação e Dúvidas (`docs/secoes.css`).
 - **`PRIVACIDADE-E-TERMOS.md`** na raiz, com o mesmo texto da página.
 - A página de privacidade no **`docs/sitemap.xml`**.
 - No README, a linha **Privacidade (LGPD)** na tabela de segurança, um resumo da política, os arquivos novos na árvore e na tabela de documentação.
@@ -21,7 +22,7 @@ Todas as mudanças relevantes do 🗓️ **Salve aí na sua Agenda** ficam regis
 - **Rodapé único**: `docs/index.html` usa o mesmo rodapé de `docs/privacidade.html`. A Política de Privacidade passa a ter link no menu do topo; os canais de segurança e de relato de problemas continuam na seção Contato da política.
 - Cabeçalho de `docs/privacidade.html` na mesma barra fixa, com o botão de voltar.
 - `docs/privacidade.html` não transborda mais na horizontal em telas de 320 px (ou com zoom alto).
-- Cache offline em `salveai-v1.0.2`, para o app instalado receber o novo visual.
+- Cache offline em `salveai-v1.0.3`; CSS e JavaScript passam a vir da rede primeiro, para uma página nova não abrir com estilo ou script antigo.
 - Documento de metodologia de cálculo com o nome definitivo **`SALVEAICALCULATION.md`**, no mesmo padrão do `DNAPASSCALCULATION.md`, e título “Metodologia de cálculo do Salve aí”; README, `CONTRIBUTING.md`, `RELEASE.md` e o modelo de sugestão passam a apontar para ele.
 
 ---

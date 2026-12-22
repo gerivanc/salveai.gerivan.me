@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'salveai-v1.0.2';
+const CACHE_VERSION = 'salveai-v1.0.3';
 const CACHE_PREFIX = 'salveai-';
 
 const REQUIRED_ASSETS = [
@@ -8,6 +8,7 @@ const REQUIRED_ASSETS = [
     './index.html',
     './site.webmanifest',
     './style.css',
+    './secoes.css',
     './theme.js',
     './config.js',
     './core.js',
@@ -40,7 +41,7 @@ self.addEventListener('install', (event) => {
         await Promise.all(
             REQUIRED_ASSETS.map(async (url) => {
                 try {
-                    await cache.add(url);
+                    await cache.add(new Request(url, { cache: 'reload' }));
                 } catch (err) {
                     console.error(`[SW] Falha ao cachear REQUIRED: ${url}`, err);
                     throw err; // Falha crítica: aborta instalação
@@ -52,7 +53,7 @@ self.addEventListener('install', (event) => {
         await Promise.all(
             OPTIONAL_ASSETS.map(async (url) => {
                 try {
-                    await cache.add(url);
+                    await cache.add(new Request(url, { cache: 'reload' }));
                 } catch (err) {
                     console.warn(`[SW] Asset opcional não cacheado: ${url}`);
                 }
@@ -93,6 +94,12 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    // CSS e JS pela rede primeiro: página nova nunca roda com estilo ou script antigo.
+    if (/\.(css|js)$/.test(url.pathname)) {
+        event.respondWith(assetNetworkFirst(request));
+        return;
+    }
+
     event.respondWith(staleWhileRevalidate(request, event));
 });
 
@@ -116,6 +123,20 @@ async function networkFirst(request, url) {
         const cached = own || (await cache.match('./')) || (await cache.match('./index.html'));
         if (cached) return cached;
         throw error;
+    }
+}
+
+// Estratégia Network-First para CSS e JS
+async function assetNetworkFirst(request) {
+    const cache = await caches.open(CACHE_VERSION);
+    try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response.ok && response.type === 'basic' && !new URL(request.url).search) {
+            cache.put(request, response.clone());
+        }
+        return response;
+    } catch (error) {
+        return (await cache.match(request, { ignoreSearch: true })) || Response.error();
     }
 }
 
